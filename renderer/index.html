@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PomoForge — Focus Better</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* All CSS from previous response goes here - I'll include the complete fixed CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #1A1F2E;
+            --surface: #141A27;
+            --surface2: #1E2433;
+            --accent-teal: #00D4C8;
+            --accent-orange: #FF6B00;
+            --text: #E5E7EB;
+            --text-muted: #8A8F9F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1A1F2E;
+            color: #E5E7EB;
+            overflow: hidden;
+            height: 100vh;
+            user-select: none;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            height: 48px;
+            background: #0F1322;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            -webkit-app-region: drag;
+            border-bottom: 1px solid #2A2F3E;
+        }
+
+        .title-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .app-brand {
+            font-weight: 600;
+            color: #00D4C8;
+        }
+
+        .brand-divider {
+            color: #3A4050;
+        }
+
+        .brand-company {
+            color: #8A8F9F;
+            font-weight: 400;
+        }
+
+        .title-bar-right {
+            display: flex;
+            gap: 8px;
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-btn {
+            background: transparent;
+            border: none;
+            color: #8A8F9F;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .title-bar-btn:hover {
+            background: #2A2F3E;
+            color: #00D4C8;
+        }
+
+        .title-bar-btn.close:hover {
+            background: #FF6B00;
+            color: #1A1F2E;
+        }
+
+        /* App Container */
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            height: calc(100vh - 48px);
+            overflow: hidden;
+        }
+
+        /* Sidebars */
+        .sidebar, .right-panel {
+            background: #141A27;
+            border-right: 1px solid #2A2F3E;
+            padding: 20px 16px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #3A4050 #1A1F2E;
+        }
+
+        .right-panel {
+            border-right: none;
+            border-left: 1px solid #2A2F3E;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        h2, h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #E5E7EB;
+        }
+
+        h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .add-task-btn {
+            background: #00D4C8;
+            color: #1A1F2E;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .add-task-btn:hover {
+            opacity: 0.8;
+        }
+
+        .task-list {
+            margin-bottom: 24px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            background: #1E2433;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: grab;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .task-item:hover {
+            border-color: #00D4C8;
+            background: #242B3C;
+        }
+
+        .task-item.dragging {
+            opacity: 0.5;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #00D4C8;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #5A5F70;
+        }
+
+        .pomo-count {
+            background: #FF6B00;
+            color: #1A1F2E;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .delete-task {
+            color: #8A8F9F;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .task-item:hover .delete-task {
+            opacity: 1;
+        }
+
+        .delete-task:hover {
+            color: #FF6B00;
+        }
+
+        .habits-section {
+            border-top: 1px solid #2A2F3E;
+            padding-top: 16px;
+        }
+
+        .habit-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .streak {
+            color: #00D4C8;
+            font-weight: 500;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1A1F2E;
+        }
+
+        .timer-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #8A8F9F;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring__bg {
+            stroke: #2A2F3E;
+        }
+
+        .progress-ring__progress {
+            stroke: #FF6B00;
+            transition: stroke-dashoffset 0.3s, stroke 0.3s;
+        }
+
+        .timer-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 64px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .timer-controls {
+            margin-top: 24px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .timer-btn {
+            background: #242B3C;
+            border: none;
+            color: #FFFFFF;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .timer-btn:hover {
+            background: #2F374A;
+        }
+
+        .timer-btn.primary {
+            background: #FF6B00;
+            color: #1A1F2E;
+        }
+
+        .timer-btn.primary:hover {
+            background: #ff801f;
+        }
+
+        .timer-mode {
+            color: #8A8F9F;
+            font-size: 13px;
+            background: #1E2433;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .status-message {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #00D4C8;
+            min-height: 20px;
+        }
+
+        .current-task-focus {
+            margin-top: 16px;
+            color: #00D4C8;
+            font-size: 14px;
+            font-weight: 500;
+            background: #1E2433;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* Right Panel */
+        .stats-card, .achievements-card, .calendar-glance {
+            background: #1E2433;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #2A2F3E;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .export-btn {
+            width: 100%;
+            background: #00D4C8;
+            color: #1A1F2E;
+            border: none;
+            padding: 10px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .export-btn:hover {
+            opacity: 0.9;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .calendar-day {
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .calendar-day.today {
+            background: #FF6B00;
+            color: #1A1F2E;
+            font-weight: 600;
+        }
+
+        .calendar-day.has-sessions {
+            background: #00D4C8;
+            color: #1A1F2E;
+            opacity: 0.7;
+        }
+
+        .games-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #FF6B00, #00D4C8);
+            color: #1A1F2E;
+            font-weight: 700;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            margin: 16px 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .games-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .profile-btn, .settings-btn {
+            flex: 1;
+            background: #242B3C;
+            border: none;
+            color: #FFFFFF;
+            padding: 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .profile-btn:hover, .settings-btn:hover {
+            background: #2F374A;
+        }
+
+        .contact-link {
+            display: block;
+            text-align: center;
+            color: #5A5F70;
+            text-decoration: none;
+            font-size: 11px;
+            padding: 8px;
+            border-radius: 30px;
+            background: #1E2433;
+        }
+
+        .contact-link:hover {
+            color: #00D4C8;
+        }
+
+        /* Focus Overlay */
+        .focus-overlay {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0F1322;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .focus-overlay.active {
+            display: flex;
+        }
+
+        .focus-timer {
+            text-align: center;
+        }
+
+        .focus-progress {
+            position: relative;
+            display: inline-block;
+        }
+
+        .focus-time {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .focus-task {
+            font-size: 24px;
+            color: #00D4C8;
+            margin: 24px 0;
+        }
+
+        .focus-controls {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .focus-btn {
+            background: #242B3C;
+            border: none;
+            color: #FFFFFF;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .focus-btn.primary {
+            background: #FF6B00;
+            color: #1A1F2E;
+        }
+
+        .white-noise {
+            display: flex;
+            gap: 10px;
+            margin-left: 16px;
+        }
+
+        .white-noise span {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            background: #1E2433;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .white-noise span:hover {
+            background: #FF6B00;
+            color: #1A1F2E;
+        }
+
+        .exit-focus {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: transparent;
+            border: 1px solid #3A4050;
+            color: #8A8F9F;
+            padding: 8px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .exit-focus:hover {
+            border-color: #FF6B00;
+            color: #FF6B00;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #141A27;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #2A2F3E;
+        }
+
+        .games-modal {
+            max-width: 700px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #8A8F9F;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #FF6B00;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 6px;
+            color: #8A8F9F;
+            font-size: 13px;
+        }
+
+        .setting-item input, .setting-item select {
+            width: 100%;
+            padding: 8px 12px;
+            background: #1E2433;
+            border: 1px solid #2A2F3E;
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 14px;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .setting-item.checkbox {
+            display: flex;
+            align-items: center;
+        }
+
+        .setting-item.checkbox label {
+            margin-bottom: 0;
+            margin-left: 8px;
+        }
+
+        .save-btn {
+            background: #FF6B00;
+            color: #1A1F2E;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .profile-info {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .stat-big {
+            background: #1E2433;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00D4C8;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #8A8F9F;
+        }
+
+        /* Games */
+        .games-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 30px;
+            background: #242B3C;
+            border: none;
+            color: #E5E7EB;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #FF6B00;
+            color: #1A1F2E;
+            font-weight: 600;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .memory-card-front {
+            background: #1E2433;
+        }
+
+        .memory-card-back {
+            background: #00D4C8;
+            transform: rotateY(180deg);
+        }
+
+        .game-info {
+            text-align: center;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+
+        .rps-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .rps-choice {
+            font-size: 40px;
+            padding: 15px;
+            background: #242B3C;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100px;
+            height: 100px;
+        }
+
+        .rps-choice:hover {
+            transform: scale(1.1);
+            background: #FF6B00;
+        }
+
+        .rps-result {
+            text-align: center;
+            font-size: 18px;
+            min-height: 60px;
+        }
+
+        .rps-streak {
+            text-align: center;
+            font-size: 14px;
+            color: #00D4C8;
+        }
+
+        .achievements-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .achievement-badge {
+            background: #1E2433;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .achievement-badge.unlocked {
+            background: #00D4C8;
+            color: #1A1F2E;
+            font-weight: 600;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Title Bar -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <span class="app-brand">PomoForge</span>
+            <span class="brand-divider">v1.03</span>
+            <span class="brand-company">Line Tech Softwares</span>
+        </div>
+        <div class="title-bar-right">
+            <button class="title-bar-btn" id="focus-mode-btn" title="Focus Mode">🎯</button>
+            <button class="title-bar-btn" id="fullscreen-btn" title="Fullscreen">⛶</button>
+            <button class="title-bar-btn" id="minimize-btn">─</button>
+            <button class="title-bar-btn" id="maximize-btn">□</button>
+            <button class="title-bar-btn close" id="close-btn">✕</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar left-sidebar" id="leftSidebar">
+            <div class="sidebar-header">
+                <h2>Today's Tasks</h2>
+                <button class="add-task-btn" id="addTaskBtn">+ Add</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            
+            <div class="habits-section">
+                <h3>Habit Streaks</h3>
+                <div class="habit-item"><span>🌅 Morning focus</span><span class="streak" id="habitMorning">7 days 🔥</span></div>
+                <div class="habit-item"><span>🚫 No distractions</span><span class="streak" id="habitDistractions">3 days 🔥</span></div>
+                <div class="habit-item"><span>📝 Evening review</span><span class="streak" id="habitEvening">12 days 🔥</span></div>
+            </div>
+        </div>
+
+        <!-- Center Timer -->
+        <div class="timer-section">
+            <div class="timer-container">
+                <div id="greeting" class="greeting">Hi, Friend! Let's crush it 🔥</div>
+                
+                <svg class="progress-ring" width="320" height="320">
+                    <circle class="progress-ring__bg" stroke="#2A2F3E" stroke-width="12" fill="transparent" r="140" cx="160" cy="160"/>
+                    <circle class="progress-ring__progress" id="progressCircle" stroke="#FF6B00" stroke-width="12" fill="transparent" r="140" cx="160" cy="160" stroke-linecap="round"/>
+                </svg>
+                
+                <div class="timer-display">
+                    <span id="timerMinutes">25</span><span>:</span><span id="timerSeconds">00</span>
+                </div>
+                
+                <div class="timer-controls">
+                    <button class="timer-btn primary" id="startPauseBtn">Start</button>
+                    <button class="timer-btn" id="resetBtn">Reset</button>
+                    <span class="timer-mode" id="timerModeLabel">Focus</span>
+                </div>
+                <div id="statusMessage" class="status-message"></div>
+                <div class="current-task-focus" id="currentTaskFocus">No task selected</div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel" id="rightPanel">
+            <div class="stats-card">
+                <h3>Quick Stats</h3>
+                <div class="stat-row"><span>Today focus</span><span id="todayFocus">0h 0m</span></div>
+                <div class="stat-row"><span>Pomodoros</span><span id="todayPomodoros">0 🍅</span></div>
+                <div class="stat-row"><span>Tasks done</span><span id="tasksDone">0/0</span></div>
+                <button class="export-btn" id="exportBtn">📊 Export Report</button>
+            </div>
+
+            <div class="achievements-card">
+                <h3>Achievements</h3>
+                <div id="achievementsList" class="achievements-list"></div>
+            </div>
+
+            <div class="calendar-glance">
+                <h3>March 2026</h3>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <button class="games-btn" id="gamesBtn">🎮 Break Games</button>
+
+            <div class="profile-section">
+                <button class="profile-btn" id="profileBtn">👤 Profile</button>
+                <button class="settings-btn" id="settingsBtn">⚙️ Settings</button>
+            </div>
+
+            <a href="https://linetechsoftwares.co.za/#contact" class="contact-link" target="_blank" rel="noopener noreferrer">
+                Line Tech Softwares © 2026 • Built with ❤️
+            </a>
+        </div>
+    </div>
+
+    <!-- Focus Overlay -->
+    <div class="focus-overlay" id="focusOverlay">
+        <div class="focus-timer">
+            <div class="focus-progress">
+                <svg width="400" height="400">
+                    <circle stroke="#2A2F3E" stroke-width="15" fill="transparent" r="170" cx="200" cy="200"/>
+                    <circle id="focusProgressCircle" stroke="#FF6B00" stroke-width="15" fill="transparent" r="170" cx="200" cy="200" stroke-dasharray="1068.1" stroke-dashoffset="0" stroke-linecap="round"/>
+                </svg>
+                <div class="focus-time" id="focusTimeDisplay">25:00</div>
+            </div>
+            <div class="focus-task" id="focusTask">No task selected</div>
+            <div class="focus-controls">
+                <button class="focus-btn primary" id="focusStartPause">Start</button>
+                <button class="focus-btn" id="focusReset">Reset</button>
+                <div class="white-noise">
+                    <span title="Rain" id="soundRain">🌧️</span>
+                    <span title="Waves" id="soundWaves">🌊</span>
+                    <span title="Cafe" id="soundCafe">☕</span>
+                </div>
+            </div>
+            <button class="exit-focus" id="exitFocusBtn">Exit Focus Mode</button>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Profile</h2>
+                <button class="close-modal" onclick="document.getElementById('profileModal').classList.remove('active')">✕</button>
+            </div>
+            <div class="profile-info">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <input type="text" id="profileName" value="Legend" style="background:#1E2433; border:1px solid #2A2F3E; padding:8px; border-radius:8px; width:100%; margin-top:8px; color:#FFF;">
+            </div>
+            <div class="profile-stats">
+                <div class="stat-big"><span class="stat-value" id="totalPomosStat">42</span><div class="stat-label">Total Pomodoros</div></div>
+                <div class="stat-big"><span class="stat-value" id="totalTasksStat">27</span><div class="stat-label">Tasks Done</div></div>
+                <div class="stat-big"><span class="stat-value" id="focusTimeStat">28h</span><div class="stat-label">Focus Time</div></div>
+                <div class="stat-big"><span class="stat-value" id="streakStat">12</span><div class="stat-label">Day Streak</div></div>
+            </div>
+            <button class="save-btn" id="saveProfileBtn">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-modal" onclick="document.getElementById('settingsModal').classList.remove('active')">✕</button>
+            </div>
+            <div class="setting-item">
+                <label>Focus Duration (minutes)</label>
+                <input type="number" id="focusDuration" min="1" max="60" value="25">
+            </div>
+            <div class="setting-item">
+                <label>Break Duration (minutes)</label>
+                <input type="number" id="breakDuration" min="1" max="30" value="5">
+            </div>
+            <div class="setting-item checkbox">
+                <input type="checkbox" id="autoStartNext" checked>
+                <label>Auto-start next timer</label>
+            </div>
+            <div class="setting-item checkbox">
+                <input type="checkbox" id="soundsEnabled" checked>
+                <label>Enable sounds</label>
+            </div>
+            <div class="setting-item">
+                <label>Theme</label>
+                <select id="themeSelect">
+                    <option value="dark">Dark (default)</option>
+                    <option value="darker">Darker</option>
+                    <option value="contrast">High Contrast</option>
+                </select>
+            </div>
+            <button class="save-btn" id="saveSettingsBtn">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- Games Modal -->
+    <div id="gamesModal" class="modal">
+        <div class="modal-content games-modal">
+            <div class="modal-header">
+                <h2>🎮 Break Games</h2>
+                <button class="close-modal" onclick="document.getElementById('gamesModal').classList.remove('active')">✕</button>
+            </div>
+            <div class="games-tabs">
+                <button class="tab-btn active" data-tab="memory">Memory Match</button>
+                <button class="tab-btn" data-tab="rps">Mzansi RPS</button>
+            </div>
+
+            <!-- Memory Match Tab -->
+            <div id="memoryTab" class="game-tab">
+                <div class="memory-grid" id="memoryGrid"></div>
+                <div class="game-info">Matches: <span id="matchesCount">0</span> / 8 | Time: <span id="gameTimer">0s</span></div>
+                <button class="save-btn" id="newMemoryBtn">New Game</button>
+            </div>
+
+            <!-- Mzansi RPS Tab -->
+            <div id="rpsTab" class="game-tab" style="display:none;">
+                <div class="rps-container">
+                    <button class="rps-choice" data-choice="pomo">🍅</button>
+                    <button class="rps-choice" data-choice="distraction">⏰</button>
+                    <button class="rps-choice" data-choice="braai">🍖</button>
+                </div>
+                <div id="rpsResult" class="rps-result">Choose your move!</div>
+                <div class="rps-streak">Win Streak: <span id="rpsStreak">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "pomoforge",
+  "version": "1.0.3",
+  "description": "Minimalist focus timer & daily planner",
+  "author": "Line Tech Softwares",
+  "license": "ISC",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.linetechsoftwares.pomoforge",
+    "productName": "PomoForge",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/favicon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/favicon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/favicon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}

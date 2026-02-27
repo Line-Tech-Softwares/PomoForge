@@ -1,0 +1,23 @@
+# Create .gitignore to exclude build files
+@"
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+release/
+out/
+*.exe
+*.dmg
+*.AppImage
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+"@ | Out-File -FilePath .gitignore -Encoding UTF8

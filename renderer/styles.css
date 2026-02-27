@@ -1,0 +1,574 @@
+
+:root {
+    --bg: #1A1F2E;
+    --surface: #141A27;
+    --surface2: #1E2433;
+    --accent-teal: #00D4C8;
+    --accent-orange: #FF6B00;
+    --text: #E5E7EB;
+    --text-muted: #8A8F9F;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1A1F2E;
+    color: #E5E7EB;
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+}
+
+/* Title Bar */
+.title-bar {
+    height: 48px;
+    background: #0F1322;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    -webkit-app-region: drag;
+    border-bottom: 1px solid #2A2F3E;
+}
+
+.title-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.app-brand {
+    font-weight: 600;
+    color: #00D4C8;
+}
+
+.brand-divider {
+    color: #3A4050;
+}
+
+.brand-company {
+    color: #8A8F9F;
+    font-weight: 400;
+}
+
+.title-bar-right {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.title-bar-btn {
+    background: transparent;
+    border: none;
+    color: #8A8F9F;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.title-bar-btn:hover {
+    background: #2A2F3E;
+    color: #00D4C8;
+}
+
+.title-bar-btn.close:hover {
+    background: #FF6B00;
+    color: #1A1F2E;
+}
+
+/* App Container */
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    height: calc(100vh - 48px);
+    overflow: hidden;
+}
+
+/* Sidebars */
+.sidebar, .right-panel {
+    background: #141A27;
+    border-right: 1px solid #2A2F3E;
+    padding: 24px 16px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3A4050 #1A1F2E;
+}
+
+.right-panel {
+    border-right: none;
+    border-left: 1px solid #2A2F3E;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #E5E7EB;
+}
+
+h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.add-task-btn {
+    background: #00D4C8;
+    color: #1A1F2E;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.add-task-btn:hover {
+    opacity: 0.8;
+}
+
+/* Task List */
+.task-list {
+    margin-bottom: 32px;
+}
+
+.task-item {
+    background: #1E2433;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.task-item:hover {
+    border-color: #00D4C8;
+    background: #242B3C;
+}
+
+.task-item.dragging {
+    opacity: 0.5;
+}
+
+.pomo-count {
+    background: #FF6B00;
+    color: #1A1F2E;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Habits */
+.habits-section {
+    border-top: 1px solid #2A2F3E;
+    padding-top: 20px;
+}
+
+.habit-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.streak {
+    color: #00D4C8;
+    font-weight: 500;
+}
+
+/* Timer Section */
+.timer-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1A1F2E;
+}
+
+.timer-container {
+    text-align: center;
+    position: relative;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__bg {
+    stroke: #2A2F3E;
+}
+
+.progress-ring__progress {
+    stroke: #FF6B00;
+    transition: stroke-dashoffset 0.3s;
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.timer-controls {
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-btn {
+    background: #242B3C;
+    border: none;
+    color: #FFFFFF;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.timer-btn:hover {
+    background: #2F374A;
+}
+
+.timer-btn:first-of-type {
+    background: #FF6B00;
+    color: #1A1F2E;
+}
+
+.timer-btn:first-of-type:hover {
+    background: #ff801f;
+}
+
+.timer-mode {
+    color: #8A8F9F;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.current-task-focus {
+    margin-top: 20px;
+    color: #00D4C8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Right Panel */
+.stats-card {
+    background: #1E2433;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #2A2F3E;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.export-btn {
+    width: 100%;
+    background: #00D4C8;
+    color: #1A1F2E;
+    border: none;
+    padding: 10px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+.calendar-glance {
+    background: #1E2433;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.active-day {
+    background: #FF6B00;
+    color: #1A1F2E;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.profile-btn, .settings-btn {
+    flex: 1;
+    background: #242B3C;
+    border: none;
+    color: #FFFFFF;
+    padding: 10px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.contact-link {
+    display: block;
+    text-align: center;
+    color: #5A5F70;
+    text-decoration: none;
+    font-size: 12px;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 30px;
+    background: #1E2433;
+}
+
+.contact-link:hover {
+    color: #00D4C8;
+}
+
+/* Focus Mode Overlay */
+.focus-overlay {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0F1322;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.focus-overlay.active {
+    display: flex;
+}
+
+.focus-timer {
+    text-align: center;
+    position: relative;
+}
+
+.focus-progress {
+    position: relative;
+    display: inline-block;
+}
+
+.focus-time {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.focus-task {
+    font-size: 24px;
+    color: #00D4C8;
+    margin: 32px 0;
+}
+
+.focus-controls {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.focus-btn {
+    background: #242B3C;
+    border: none;
+    color: #FFFFFF;
+    padding: 12px 32px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.focus-btn:first-of-type {
+    background: #FF6B00;
+    color: #1A1F2E;
+}
+
+.white-noise {
+    display: flex;
+    gap: 12px;
+    margin-left: 20px;
+    color: #8A8F9F;
+    font-size: 20px;
+}
+
+.white-noise span {
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    background: #1E2433;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.white-noise span:hover {
+    background: #FF6B00;
+    color: #1A1F2E;
+}
+
+.exit-focus {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 1px solid #3A4050;
+    color: #8A8F9F;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.exit-focus:hover {
+    border-color: #FF6B00;
+    color: #FF6B00;
+}
+
+/* === NEW SUPERB STYLES === */
+.games-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #FF6B00, #00D4C8);
+    color: #1A1F2E;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 9999px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.games-btn:hover { transform: scale(1.05); }
+
+.games-modal { width: 640px; padding: 30px; }
+.games-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.tab-btn { flex: 1; padding: 12px; border-radius: 9999px; background: #242B3C; border: none; color: #E5E7EB; }
+.tab-btn.active { background: #FF6B00; color: #1A1F2E; font-weight: 700; }
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+.memory-card {
+    width: 90px; height: 90px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .memory-card-inner { transform: rotateY(180deg); }
+
+.memory-card-front, .memory-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.memory-card-front { background: #1E2433; }
+.memory-card-back { background: #00D4C8; transform: rotateY(180deg); }
+
+.rps-container { display: flex; gap: 20px; justify-content: center; margin: 30px 0; }
+.rps-choice {
+    font-size: 60px;
+    padding: 20px;
+    background: #242B3C;
+    border: none;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.rps-choice:hover { transform: scale(1.2); background: #FF6B00; }
+
+.rps-result {
+    font-size: 22px;
+    min-height: 80px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.achievements-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.achievement-badge {
+    background: #1E2433;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.achievement-badge.unlocked { background: #00D4C8; color: #1A1F2E; font-weight: 700; }
